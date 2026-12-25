@@ -1,0 +1,18 @@
+<!-- Batchit icon — minimal mark: a white "A" lifted by a crescent gust on flat Apple blue.
+     Two shapes, two colors; the crescent cuts a negative-space gap through the right leg.
+     Design notes: apps/web/README.md (Logo and icon). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Batchit">
+  <defs>
+    <mask id="at-gap">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <path d="M288 618 C424 540 556 520 686 466 C768 432 834 386 884 320 C854 416 806 482 742 530 C640 602 468 662 288 618 Z" fill="#000" stroke="#000" stroke-width="36" stroke-linejoin="round"/>
+    </mask>
+    <clipPath id="at-tile"><rect width="1024" height="1024" rx="228"/></clipPath>
+  </defs>
+  <g clip-path="url(#at-tile)">
+    <rect width="1024" height="1024" fill="#0071E3"/>
+    <g ><g mask="url(#at-gap)">
+      <path d="M512 176 L178 820 L332 820 L512 470 L692 820 L846 820 Z" fill="#fff" stroke="#fff" stroke-width="26" stroke-linejoin="round"/>
+    </g><path d="M288 618 C424 540 556 520 686 466 C768 432 834 386 884 320 C854 416 806 482 742 530 C640 602 468 662 288 618 Z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/></g>
+  </g>
+</svg>

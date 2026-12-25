@@ -1,0 +1,59 @@
+# Batchit
+
+> Batchit is a free, private, installable web app (PWA) for voice rooms and instant file sharing. Talk one-to-one or in moderated rooms, discover people nearby, and send files, photos, text and clipboard content between devices — on the same Wi-Fi or across different networks. No signup, no account, no app store required.
+
+- Canonical URL: https://airthrow-chi.vercel.app/
+- Alternate names: Batchit app, air throw app, Batchit file sharing, AirDrop alternative web
+- Platforms: any modern web browser on Android, iOS, iPadOS, Windows, macOS and Linux
+- Languages: English and Hindi
+- Price: Free
+- Install: open https://airthrow-chi.vercel.app/ in a browser and choose Install (or Add to Home Screen). After the first load, the app shell opens offline.
+
+## What is Batchit?
+
+Batchit is a browser-based file sharing app, often described as a free web alternative to AirDrop for Android, Windows and cross-platform use. Open the site on two devices, pick a recipient and send. Devices on the same Wi-Fi appear automatically; devices on different networks can connect with a QR code, invite link, pairing code or temporary room.
+
+## Key features
+
+- **Voice rooms and private calls** — public or link-only rooms with admin approval, up to six participants, live audio, room chat, emoji reactions and file sharing; nearby private calls within about 4 km.
+- **Cross-network voice everywhere** — peers use direct WebRTC audio first and automatically switch to server-relayed audio (G.711 µ-law, ~64 kbps each way) when a direct path is blocked by NAT, CGNAT or a firewall. The participant card shows "Relayed audio".
+- **Files, photos, text and clipboard** — send files of any type, images, quick text messages and pasted clipboard content between devices.
+- **Same Wi-Fi discovery** — nearby devices appear automatically when Batchit is served on your local network.
+- **Cross-network pairing** — connect devices on different Wi-Fi networks or the internet using a one-time QR code or 10-character pairing code, an invite link, or a temporary room.
+- **Temporary rooms** — share a room link, QR code or room code so up to 16 devices can join while someone is connected.
+- **Receiver approves first** — the other device sees an incoming transfer request with file names and size, and no file bytes move until they accept. Declining, withdrawing and retrying are supported, and unanswered requests expire.
+- **Direct and encrypted** — transfers go peer-to-peer over a WebRTC DataChannel encrypted with DTLS-SRTP, with SHA-256 integrity checks and incremental verification.
+- **Saved device pairings** — pair two devices once and they reconnect on the same origin after a reload.
+- **Drag, drop and paste** — drag files onto a device to send, drop them anywhere on the page, or paste files and text.
+- **Installable PWA with offline shell** — installs as a standalone app on supported browsers and opens offline after the first visit. On platforms that support the Web Share Target API, Batchit can receive shared files and text from the system share sheet.
+- **English and Hindi** — switch the interface language at any time.
+- **No signup, no account, no server-side file storage** — state lives in memory on the signaling server; received files are assembled in your browser.
+
+## How it works
+
+1. **Signaling** — both devices connect over a WebSocket signaling channel at `/api/web-signal`. The server relays presence, pairing invites, voice rooms and transfer requests; it does not store files or record voice.
+2. **Instant request** — the sender sends a transfer request with file metadata. The receiver's device shows the incoming dialog immediately, before WebRTC negotiation finishes.
+3. **Direct WebRTC transfer** — after the receiver accepts, the devices establish a WebRTC peer connection and stream file chunks over an encrypted DataChannel with a receiver credit window and SHA-256 verification.
+4. **Voice** — joining a room or accepting a call turns the microphone on automatically; you can mute at any time. Voice runs peer-to-peer over WebRTC audio when possible. If no direct path connects within about 4.5 seconds (or fails later), voice automatically switches to relayed audio through the same WebSocket connection, in both directions and even if only one side is blocked, and returns to direct audio when WebRTC succeeds.
+5. **Fallback relay** — if a direct WebRTC connection cannot be established, eligible peers can use an in-memory relay through the Batchit server, or an optional cross-network relay when the deployment enables it. Direct WebRTC transfers are encrypted between the two devices by DTLS-SRTP; relay traffic (files and relayed voice) is only as private as the connection to the server (use HTTPS).
+6. **Offline app shell** — a service worker caches the app shell, assets and icons so the installed app opens without a network connection. Sharing of new files still needs a connection between the two devices.
+
+## Privacy
+
+- No account, email address or phone number is required.
+- No analytics or third-party advertising scripts are loaded; fonts, icons and badges are self-hosted.
+- Received files stay in the browser session until you save or clear them; there is no server-side file storage.
+- A strict Content Security Policy is served on every response.
+
+## Limits
+
+- Up to 64 files or 8 GiB per transfer request.
+- Browser downloads held in memory are capped at 64 MiB; on browsers with the File System Access API, choose a save folder to stream files directly to disk.
+- Up to 16 devices per temporary room and up to 32 saved pairings per browser.
+- Pairing codes are single use and expire after 5 minutes; pending requests expire after 60 seconds by default.
+
+## Links
+
+- [Open Batchit](https://airthrow-chi.vercel.app/)
+- [Sitemap](https://airthrow-chi.vercel.app/sitemap.xml)
+- [Creator: Gokul Raj](https://github.com/Gokul369Raj)

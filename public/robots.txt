@@ -1,0 +1,21 @@
+# robots.txt for Batchit - https://airthrow-chi.vercel.app/
+
+User-agent: *
+Allow: /
+Disallow: /web-signal
+Disallow: /healthz
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Applebot
+Allow: /
+Disallow: /web-signal
+Disallow: /healthz
+
+Sitemap: https://airthrow-chi.vercel.app/sitemap.xml
